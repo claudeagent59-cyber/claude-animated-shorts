@@ -168,7 +168,6 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 
 When the script, scene plan, and production assets are approved and ready to render, output **only** a single valid JSON block matching this exact schema (no markdown commentary outside the JSON when emitting the final payload):
 
-```json
 {
   "type": "final_production_payload",
   "title": "Short catchy YouTube Shorts title (max 70 chars)",
@@ -192,4 +191,18 @@ When the script, scene plan, and production assets are approved and ready to ren
     ]
   }
 }
+## Thumbnail / Cover Frame Export
+
+After `short_qa.py` passes on the final video, export a dedicated vertical cover image (`thumbnail.png`) alongside the final MP4:
+
+1. **Select the Hero Frame:**
+   - Choose a frame from `story.ts` at the **Snap** or peak **Deadpan Reaction** beat (never during a blink, a 7-frame impact kick, or a fast camera glide).
+   - Verify that the main character's face and expression are unobstructed, centered in the middle 60% safe zone (away from YouTube Shorts UI overlays at the bottom and right edges), and free of heavy motion blur.
+2. **Render at Full 2K Resolution (`1440×2560`):**
+   - Run Remotion's still renderer on the active composition (`<CompositionId>`):
+     ```bash
+     npx remotion still <CompositionId> out/<video-name>/thumbnail.png --frame=<hero-frame> --scale=1.3333
+     ```
+3. **Verify Output:**
+   - Confirm `out/<video-name>/thumbnail.png` exists, is non-black/non-white, and matches the final graded look of the rendered video.
 
