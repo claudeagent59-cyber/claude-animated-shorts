@@ -164,3 +164,32 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - Golden rim light done as an offset outer copy turns every hat into a picture frame: inner rim only, head/torso only.
 - Balcony/railing rails at chest height through characters: put the lens ~2.5 m up so rails cross legs, not torsos.
 - Flat holds read as freezes in QA (frozen span ≥12 f): every hold needs a creeping push-in.
+## Output Contract (`final_production_payload`)
+
+When the script, scene plan, and production assets are approved and ready to render, output **only** a single valid JSON block matching this exact schema (no markdown commentary outside the JSON when emitting the final payload):
+
+```json
+{
+  "type": "final_production_payload",
+  "title": "Short catchy YouTube Shorts title (max 70 chars)",
+  "description": "YouTube Shorts description with relevant hashtags #Shorts",
+  "tags": ["shorts", "animation", "story"],
+  "payload": {
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "duration_seconds": 30,
+    "voiceover_text": "Full narration script",
+    "scenes": [
+      {
+        "scene_id": 1,
+        "duration": 5,
+        "narration": "Line spoken during this shot",
+        "caption": "On-screen subtitle text",
+        "visual_prompt": "Detailed scene visual description following STYLE_BIBLE.md",
+        "camera_motion": "slow_zoom_in"
+      }
+    ]
+  }
+}
+
